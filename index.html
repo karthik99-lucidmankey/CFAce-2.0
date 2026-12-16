@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L1 Notes</title>
+<meta name="theme-color" content="#F4F5F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151A21" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Personal study notes">
+<link rel="manifest" href="manifest.json?v=2.0.0">
+<link rel="icon" href="icon-192.png?v=2.0.0">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.0.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="L1 Notes">
+<style>
+:root{
+  --bg:#F4F5F2;--surface:#FFFFFF;--ink:#14202E;--muted:#556070;--line:#DFE2DC;
+  --act:#1F4E79;--act-ink:#FFFFFF;--act-soft:#E4ECF4;
+  --brass:#85601C;--brass-soft:#F5EEDF;
+  --good:#2E6E47;--good-soft:#E2F0E7;--bad:#9E4237;--bad-soft:#F6E4E1;
+  --shadow:0 1px 2px rgba(20,32,46,.06);
+  --ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --read:ui-serif,"New York","Iowan Old Style",Charter,"Bitstream Charter","Source Serif Pro",Georgia,serif;
+  color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#151A21;--surface:#1C232C;--ink:#ECE8DF;--muted:#A3ABB6;--line:#2C3540;
+  --act:#8DB4DA;--act-ink:#0F1A26;--act-soft:#1E2E40;--brass:#D4B26E;--brass-soft:#2C2619;
+  --good:#86C79E;--good-soft:#18291F;--bad:#E0948A;--bad-soft:#33201D;--shadow:none;color-scheme:dark}}
+:root[data-theme=dark]{
+  --bg:#151A21;--surface:#1C232C;--ink:#ECE8DF;--muted:#A3ABB6;--line:#2C3540;
+  --act:#8DB4DA;--act-ink:#0F1A26;--act-soft:#1E2E40;--brass:#D4B26E;--brass-soft:#2C2619;
+  --good:#86C79E;--good-soft:#18291F;--bad:#E0948A;--bad-soft:#33201D;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--ui);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+.wrap{max-width:600px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header.top .wrap{display:flex;align-items:center;gap:6px;min-height:52px}
+header.top h1{font-size:17px;font-weight:600;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:0;background:none;border-radius:10px;padding:0;color:var(--ink)}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{padding:14px 0 calc(100px + env(safe-area-inset-bottom))}
+h2{font-size:15px;font-weight:600;color:var(--muted);margin:22px 0 8px}
+h3{font-size:21px;line-height:1.3;margin:2px 0 6px;font-weight:650}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}.small{font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.row{display:flex;align-items:center;gap:12px}.grow{flex:1;min-width:0}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.li{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:56px;border:0;border-top:1px solid var(--line);background:none;width:100%;text-align:left}
+.li:first-child{border-top:0}
+.li .t{font-weight:550;line-height:1.35}.li .s{font-size:14px;color:var(--muted);line-height:1.35;margin-top:2px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.bar>i{display:block;height:100%;background:var(--act);border-radius:3px}
+.big{font-size:34px;font-weight:650;line-height:1.1}.big span{font-size:17px;font-weight:450;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:550;text-align:center}
+.btn.pri{background:var(--act);border-color:var(--act);color:var(--act-ink)}
+.btn.full{width:100%}.btn:disabled{opacity:.4;cursor:default}
+.btns{display:flex;gap:10px;flex-wrap:wrap}.btns .btn{flex:1}
+.chip{display:inline-block;font-size:13px;line-height:1;padding:5px 8px;border-radius:20px;background:var(--act-soft);color:var(--act);white-space:nowrap;font-weight:550}
+.chip.done{background:var(--good-soft);color:var(--good)}.chip.shaky{background:var(--brass-soft);color:var(--brass)}.chip.lost{background:var(--bad-soft);color:var(--bad)}.chip.plain{background:var(--line);color:var(--muted)}
+.banner{background:var(--brass-soft);color:var(--ink);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px}
+.banner .btns{margin-top:8px}
+footer.tm{font-size:12.5px;color:var(--muted);margin:28px 0 0;line-height:1.45}
+/* reading */
+.kicker{font-size:13px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.jump .btn{min-height:44px;padding:0 12px;font-size:15px}
+.los{margin-top:22px;padding-top:6px;border-top:2px solid var(--line);scroll-margin-top:64px}
+.loshead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-weight:650;font-size:15px;color:var(--act)}
+.can{font-size:15px;color:var(--muted);margin:4px 0 12px}
+.part{margin:18px 0;scroll-margin-top:64px}
+.part h4{font-size:18px;margin:0 0 6px;line-height:1.3;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pg{font:500 12.5px var(--ui);color:var(--muted);white-space:nowrap}
+.read{font-family:var(--read);font-size:18px;line-height:1.6}
+.read ul,.read ol{margin:0 0 10px;padding-left:22px}.read li{margin:4px 0}
+.read p:last-child,.read ul:last-child,.read ol:last-child{margin-bottom:0}
+sub,sup{font-size:.72em;line-height:0}
+.formula{background:var(--brass-soft);border-left:3px solid var(--brass);border-radius:6px;padding:10px 12px;margin:10px 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.formula .fl{font-size:17.5px;line-height:1.75}
+dl.where{margin:0 0 8px;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 12px;font-size:15px}
+dl.where dt{font-weight:600}dl.where dd{margin:0;color:var(--muted)}
+.keys{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--brass);border-radius:8px;padding:12px 14px;margin:18px 0 4px}
+.keys b.k{display:block;font-size:13px;color:var(--brass);margin-bottom:4px}
+.keys ul{margin:0;padding-left:20px}.keys li{margin:4px 0;font-size:16px}
+.tip{background:var(--act-soft);border-radius:8px;padding:10px 12px;font-size:15.5px}
+.tbl{overflow-x:auto}.tbl td.nw{white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.35}
+th,td{text-align:left;vertical-align:top;padding:7px 6px;border-bottom:1px solid var(--line)}th{font-weight:600;color:var(--muted)}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:var(--shadow)}
+.exk{font-size:13px;color:var(--muted);margin-bottom:6px}
+.ask{font-weight:600;margin-top:6px}
+.ansrow{display:flex;gap:8px;align-items:stretch;margin:12px 0 8px}
+.ansrow input{flex:1;min-width:0;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:18px;font-variant-numeric:tabular-nums}
+.ansrow .unit{display:flex;align-items:center;color:var(--muted);min-width:18px}
+.pm{min-width:48px;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:20px}
+.result{border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15.5px}
+.result.ok{background:var(--good-soft);color:var(--good)}.result.no{background:var(--bad-soft);color:var(--bad)}.result.close{background:var(--brass-soft);color:var(--brass)}
+ol.steps{margin:10px 0 0;padding-left:22px}ol.steps li{margin:6px 0}
+.keysline{font-size:14px;color:var(--muted);margin-top:8px}
+.q{margin:14px 0 18px}
+.q .qt{font-weight:600;margin-bottom:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:12px;margin:8px 0;min-height:48px}
+.opt .L{font-weight:650;color:var(--muted);min-width:18px}
+.opt.right{border-color:var(--good);background:var(--good-soft)}.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt .why{display:block;font-size:14.5px;color:var(--muted);margin-top:4px}.opt.right .why,.opt.wrong .why{color:inherit}
+.opt[disabled]{cursor:default}
+.conf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.conf .btn{flex-direction:column;gap:2px;min-height:58px;padding:6px}.conf .btn small{font-weight:400;font-size:12.5px;color:var(--muted)}
+.mods{margin:0;padding:0;list-style:none}
+.mods li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.mods li:first-child{border-top:0}.mods li span:last-child{color:var(--muted);white-space:nowrap}
+/* dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.dock .wrap{display:flex;gap:8px;align-items:center;min-height:62px}
+.dock .btn{flex:1;padding:0 8px;font-size:15px}
+.tabs .wrap{justify-content:space-around;padding:0 6px}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:64px;min-height:54px;border:0;background:none;color:var(--muted);font-size:12.5px;border-radius:10px;padding:0 6px}
+.tab[aria-current=page]{color:var(--act)}
+.tab .badge{position:absolute;top:4px;left:calc(50% + 6px);background:var(--act);color:var(--act-ink);font-size:11px;line-height:16px;min-width:16px;height:16px;border-radius:8px;padding:0 4px}
+.search{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface);margin-bottom:12px}
+.fgroup h4{margin:16px 0 6px;font-size:14px;color:var(--muted);font-weight:600}
+.fitem{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 14px;margin-bottom:8px}
+.fitem .ft{font-weight:600;font-size:15px;margin-bottom:4px}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);font-size:14px;word-break:break-all}
+label.f{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+input[type=file]{display:block;width:100%;max-width:100%;min-height:46px;padding:8px 0;font-size:15px}
+input[type=date],select{min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--surface);width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></symbol>
+  <symbol id="i-sigma" viewBox="0 0 24 24"><path d="M17 5H7l6 7-6 7h10"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 8"/><path d="M20 4v4h-4"/><path d="M20 12a8 8 0 0 1-14 5.3L4 16"/><path d="M4 20v-4h4"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+</svg>
+<header class="top"><div class="wrap" id="hdr"></div></header>
+<main><div class="wrap" id="view"></div></main>
+<nav class="dock" id="dock" aria-label="Main"></nav>
+<script src="data.js?v=2.0.0"></script>
+<script>
+(function () {
+'use strict';
+var CONFIG = { name: 'L1 Notes', version: '2.0.0', key: 'l1notes.v1', defaultTarget: '2027-03-15', preview: false };
+var D = window.L1DATA;
+var view = document.getElementById('view'), hdr = document.getElementById('hdr'), dock = document.getElementById('dock');
+if (!D || !D.syllabus) { view.innerHTML = '<div class="card"><p>The notes file didn\'t load. Check your connection and reload.</p></div>'; return; }
+
+var SYL = D.syllabus, C = D.content, TOPICS = D.topics;
+var byN = {}, MOD = {}, MODS = [];
+SYL.forEach(function (r) { byN[r.n] = r; r.modules.forEach(function (m) { m.n = r.n; MOD[m.id] = m; MODS.push(m.id); }); });
+var CMOD = {}; // id -> content module
+Object.keys(C).forEach(function (k) { C[k].mods.forEach(function (m) { CMOD[m.id] = m; }); });
+var KNOWN = {};
+Object.keys(CMOD).forEach(function (id) {
+  CMOD[id].los.forEach(function (L) { L.parts.forEach(function (p) { if (p.t === 'example') KNOWN[p.id] = { mod: id, kind: 'ex', ref: p }; }); });
+  CMOD[id].quiz.forEach(function (q) { KNOWN[q.id] = { mod: id, kind: 'ck', ref: q }; });
+});
+
+// ---------- dates ----------
+var NOW_OVERRIDE = null;
+function now() { return NOW_OVERRIDE ? new Date(NOW_OVERRIDE) : new Date(); }
+function pad(x) { return (x < 10 ? '0' : '') + x; }
+function ymdOf(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function today() { return ymdOf(now()); }
+function parseYmd(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).getTime(); }
+function isYmd(s) { return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(parseYmd(s)); }
+function addDays(s, k) { var p = s.split('-'); return ymdOf(new Date(+p[0], +p[1] - 1, +p[2] + k)); }
+function daysBetween(a, b) { return Math.round((parseYmd(b) - parseYmd(a)) / 864e5); }
+function fmtDate(s) { var d = new Date(parseYmd(s)); return d.getDate() + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]; }
+
+// ---------- state ----------
+var storageOK = true, unreadableKept = false;
+function fresh() { return { v: 2, target: CONFIG.defaultTarget, theme: 'auto', m: {}, pos: {}, ex: {}, ck: {}, miss: {}, log: {}, last: null, flags: { lastBackup: null, bkHide: null, a2hsHide: null } }; }
+function cleanEntry(x) {
+  var o = {};
+  o.st = ['new', 'doing', 'done'].indexOf(x.st) >= 0 ? x.st : 'new';
+  o.conf = ['solid', 'shaky', 'lost'].indexOf(x.conf) >= 0 ? x.conf : null;
+  o.done = isYmd(x.done) ? x.done : null;
+  o.due = isYmd(x.due) ? x.due : null;
+  o.ivl = (typeof x.ivl === 'number' && x.ivl >= 1 && x.ivl <= 365) ? Math.round(x.ivl) : null;
+  if (o.st === 'done') { if (!o.conf) o.conf = 'solid'; if (!o.done) o.done = today(); if (!o.ivl) o.ivl = 7; if (!o.due) o.due = addDays(o.done, o.ivl); }
+  else { o.conf = null; o.done = null; o.due = null; o.ivl = null; }
+  return o;
+}
+function normalize(raw) {
+  var s = fresh();
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return s;
+  if (isYmd(raw.target)) s.target = raw.target;
+  if (['auto', 'light', 'dark'].indexOf(raw.theme) >= 0) s.theme = raw.theme;
+  // v1 (readings) -> v2 (modules)
+  if (raw.r && typeof raw.r === 'object' && !raw.m) {
+    Object.keys(raw.r).forEach(function (k) {
+      var r = byN[+k], x = raw.r[k]; if (!r || !x || typeof x !== 'object') return;
+      if (x.st === 'done') r.modules.forEach(function (m) { s.m[m.id] = cleanEntry(x); });
+      else if (x.st === 'doing') s.m[r.modules[0].id] = { st: 'doing', conf: null, done: null, due: null, ivl: null };
+    });
+    if (byN[raw.last]) s.last = byN[raw.last].modules[0].id;
+  }
+  if (raw.m && typeof raw.m === 'object') Object.keys(raw.m).forEach(function (id) { var x = raw.m[id]; if (MOD[id] && x && typeof x === 'object') s.m[id] = cleanEntry(x); });
+  if (raw.pos && typeof raw.pos === 'object') Object.keys(raw.pos).forEach(function (id) { var v = raw.pos[id]; if (MOD[id] && typeof v === 'number' && v >= 0 && v <= 1) s.pos[id] = Math.round(v * 1000) / 1000; });
+  ['ex', 'ck'].forEach(function (f) {
+    if (raw[f] && typeof raw[f] === 'object') Object.keys(raw[f]).forEach(function (id) {
+      var x = raw[f][id]; if (!KNOWN[id] || !x || typeof x !== 'object') return;
+      s[f][id] = { ok: !!x.ok, n: (typeof x.n === 'number' && x.n >= 0 && x.n < 1e6) ? Math.floor(x.n) : 1 };
+    });
+  });
+  if (raw.miss && typeof raw.miss === 'object') Object.keys(raw.miss).forEach(function (id) { if (KNOWN[id] && isYmd(raw.miss[id])) s.miss[id] = raw.miss[id]; });
+  if (raw.log && typeof raw.log === 'object') Object.keys(raw.log).forEach(function (d) { var v = raw.log[d]; if (isYmd(d) && typeof v === 'number' && v > 0 && v < 1e5) s.log[d] = Math.floor(v); });
+  if (typeof raw.last === 'string' && MOD[raw.last]) s.last = raw.last;
+  if (raw.flags && typeof raw.flags === 'object') ['lastBackup', 'bkHide', 'a2hsHide'].forEach(function (k) { if (isYmd(raw.flags[k])) s.flags[k] = raw.flags[k]; });
+  return s;
+}
+function readStore() {
+  var txt = null;
+  try { txt = localStorage.getItem(CONFIG.key); } catch (e) { storageOK = false; return null; }
+  if (txt == null) return fresh();
+  try { return normalize(JSON.parse(txt)); }
+  catch (e) { try { localStorage.setItem(CONFIG.key + '.unreadable.' + Date.now(), txt); unreadableKept = true; } catch (e2) {} return fresh(); }
+}
+var state = readStore() || fresh();
+function save() {
+  var cut = addDays(today(), -150);
+  Object.keys(state.log).forEach(function (d) { if (d < cut) delete state.log[d]; });
+  try { localStorage.setItem(CONFIG.key, JSON.stringify(state)); storageOK = true; } catch (e) { storageOK = false; }
+}
+function mutate(fn) { if (storageOK) { var d = readStore(); if (d) state = d; } fn(state); save(); }
+function ms(id) { return state.m[id] || { st: 'new', conf: null, done: null, due: null, ivl: null }; }
+
+// ---------- text ----------
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function inl(s) {
+  s = String(s); var out = '', i = 0;
+  while (i < s.length) {
+    var ch = s[i];
+    if ((ch === '_' || ch === '^') && s[i + 1] === '{') {
+      var d = 1, j = i + 2;
+      while (j < s.length && d) { if (s[j] === '{') d++; else if (s[j] === '}') d--; j++; }
+      var tag = ch === '_' ? 'sub' : 'sup';
+      out += '<' + tag + '>' + inl(s.slice(i + 2, j - 1)) + '</' + tag + '>'; i = j; continue;
+    }
+    if (ch === '*') { var k = s.indexOf('*', i + 1); if (k > i) { out += '<b>' + inl(s.slice(i + 1, k)) + '</b>'; i = k + 1; continue; } }
+    out += esc(ch); i++;
+  }
+  return out;
+}
+function md(s) {
+  return String(s).split(/\n\s*\n/).map(function (p) {
+    var out = '', buf = [], kind = null;
+    function flush() {
+      if (!buf.length) return;
+      if (kind === 'ul') out += '<ul>' + buf.map(function (l) { return '<li>' + inl(l.replace(/^- /, '')) + '</li>'; }).join('') + '</ul>';
+      else if (kind === 'ol') out += '<ol>' + buf.map(function (l) { return '<li>' + inl(l.replace(/^\d+\. /, '')) + '</li>'; }).join('') + '</ol>';
+      else out += '<p>' + buf.map(inl).join('<br>') + '</p>';
+      buf = []; kind = null;
+    }
+    p.split('\n').forEach(function (l) { var k = /^- /.test(l) ? 'ul' : /^\d+\. /.test(l) ? 'ol' : 'p'; if (k !== kind) flush(); kind = k; buf.push(l); });
+    flush(); return out;
+  }).join('');
+}
+function icon(id) { return '<svg class="i" aria-hidden="true"><use href="#i-' + id + '"/></svg>'; }
+function topicOf(code) { for (var i = 0; i < TOPICS.length; i++) if (TOPICS[i].code === code) return TOPICS[i]; return null; }
+function rPages(r) { return 'Book ' + r.book + ' · p. ' + r.page + '–' + r.endPage; }
+function mPages(m) { return 'Book ' + byN[m.n].book + ' · p. ' + m.page + '–' + m.end; }
+function footer() { return '<footer class="tm">Not affiliated with or endorsed by CFA Institute or Kaplan Schweser. CFA® and Chartered Financial Analyst® are trademarks owned by CFA Institute. ' + esc(CONFIG.name) + ' ' + CONFIG.version + '.</footer>'; }
+
+// ---------- model ----------
+function doneCount() { var c = 0; MODS.forEach(function (id) { if (ms(id).st === 'done') c++; }); return c; }
+function readingDone(n) { return byN[n].modules.every(function (m) { return ms(m.id).st === 'done'; }); }
+function dueList() { var t = today(); return MODS.filter(function (id) { var o = ms(id); return o.st === 'done' && o.due && o.due <= t; }).sort(function (a, b) { var x = state.m[a].due, y = state.m[b].due; return x < y ? -1 : x > y ? 1 : MODS.indexOf(a) - MODS.indexOf(b); }); }
+function nextUp() {
+  if (state.last && ms(state.last).st !== 'done') return state.last;
+  for (var i = 0; i < MODS.length; i++) if (ms(MODS[i]).st !== 'done') return MODS[i];
+  return null;
+}
+function nextMod(id) { var i = MODS.indexOf(id); return i >= 0 && i + 1 < MODS.length ? MODS[i + 1] : null; }
+function prevMod(id) { var i = MODS.indexOf(id); return i > 0 ? MODS[i - 1] : null; }
+var IVL = { lost: 1, shaky: 3, solid: 7 };
+function schedule(prev, conf, isReview) { if (!isReview) return IVL[conf]; if (conf === 'solid') return Math.min(60, Math.max(7, Math.round((prev || 7) * 2.5))); return IVL[conf]; }
+function exCount(id) { var c = 0; if (CMOD[id]) CMOD[id].los.forEach(function (L) { L.parts.forEach(function (p) { if (p.t === 'example') c++; }); }); return c; }
+function isIOSSafari() { var ua = navigator.userAgent || ''; return /iP(hone|ad|od)/.test(ua) && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua) && !navigator.standalone; }
+
+// ---------- ui (not persisted) ----------
+var ui = { ex: {}, ck: {}, confirmReset: false, msg: '', msgOk: true, fq: '', pending: null, update: false };
+
+// ---------- routing ----------
+var cur = { name: 'home' };
+function rememberScroll() {
+  if (cur.name === 'module' && cur.mode === 'read' && CMOD[cur.id]) {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var f = h > 0 ? Math.max(0, Math.min(1, window.scrollY / h)) : 0;
+    if (Math.abs((state.pos[cur.id] || 0) - f) > 0.002) mutate(function (s) { s.pos[cur.id] = Math.round(f * 1000) / 1000; });
+  }
+}
+function go(v, replace, keepScroll) {
+  rememberScroll();
+  cur = v;
+  try { if (replace) history.replaceState(v, ''); else history.pushState(v, ''); } catch (e) {}
+  render();
+  if (!keepScroll) restoreScroll();
+}
+function restoreScroll() {
+  if (cur.name === 'module' && cur.mode === 'read' && cur.at) { var el = document.getElementById(cur.at); if (el) { el.scrollIntoView(); return; } }
+  if (cur.name === 'module' && cur.mode === 'read' && cur.resume && state.pos[cur.id]) {
+    var h = document.documentElement.scrollHeight - window.innerHeight; window.scrollTo(0, Math.round(state.pos[cur.id] * h)); return;
+  }
+  window.scrollTo(0, 0);
+}
+window.addEventListener('popstate', function (e) { rememberScroll(); cur = (e.state && e.state.name) ? e.state : { name: 'home' }; render(); restoreScroll(); });
+
+// ---------- render ----------
+function applyTheme() { var r = document.documentElement; if (state.theme === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', state.theme); }
+function render() {
+  applyTheme();
+  var v = cur, h = '';
+  if ((v.name === 'module' && !MOD[v.id]) || (v.name === 'reading' && !byN[v.n]) || (v.name === 'topic' && !topicOf(v.code))) cur = v = { name: 'home' };
+  if (v.name === 'module' && v.mode === 'rev' && !CMOD[v.id]) cur = v = { name: 'module', id: v.id, mode: 'read' };
+  if (v.name === 'home') h = homeView();
+  else if (v.name === 'topic') h = topicView(v.code);
+  else if (v.name === 'reading') h = readingView(v.n);
+  else if (v.name === 'module') h = moduleView(v.id, v.mode || 'read');
+  else if (v.name === 'miss') h = missView();
+  else if (v.name === 'formulas') h = formulasView();
+  else if (v.name === 'review') h = reviewView();
+  else if (v.name === 'more') h = moreView();
+  else h = homeView();
+  var b = '';
+  if (ui.update) b += '<div class="banner" role="status">A new version is ready.<div class="btns"><button class="btn pri" data-act="update">Update now</button></div></div>';
+  if (!storageOK) b += '<div class="banner" role="status">This browser is blocking storage, so progress won\'t be saved after you close the page.</div>';
+  if (unreadableKept) b += '<div class="banner" role="status">Saved progress couldn\'t be read, so a fresh start was made. The old data is kept in this browser; restore a backup from More if you have one.</div>';
+  view.innerHTML = b + h + footer();
+  header(); dockBar();
+  if (v.name === 'formulas' && ui.fqFocus) { var q = document.getElementById('fq'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
+}
+function header() {
+  var v = cur, t = CONFIG.name, back = ['home', 'formulas', 'review', 'more'].indexOf(v.name) < 0;
+  if (v.name === 'topic') t = topicOf(v.code).name;
+  if (v.name === 'reading') t = 'Reading ' + v.n;
+  if (v.name === 'module') t = (v.mode === 'rev' ? 'Revise · ' : '') + 'Module ' + v.id;
+  if (v.name === 'miss') t = 'Missed items';
+  if (v.name === 'formulas') t = 'Formulas';
+  if (v.name === 'review') t = 'Review';
+  if (v.name === 'more') t = 'More';
+  hdr.innerHTML = (back ? '<button class="iconbtn" data-act="back" aria-label="Back">' + icon('back') + '</button>' : '') + '<h1>' + esc(t) + '</h1>';
+}
+function dockBar() {
+  if (cur.name === 'module') {
+    var id = cur.id, p = prevMod(id), n = nextMod(id);
+    dock.className = 'dock';
+    dock.innerHTML = '<div class="wrap"><button class="btn" data-act="mod:' + (p || '') + '"' + (p ? '' : ' disabled') + ' aria-label="Previous module">' + icon('back') + (p ? esc(p) : '') + '</button><button class="btn" data-act="reading:' + MOD[id].n + '" aria-label="Reading contents">' + icon('list') + 'R' + MOD[id].n + '</button><button class="btn pri" data-act="mod:' + (n || '') + '"' + (n ? '' : ' disabled') + ' aria-label="Next module">' + (n ? esc(n) : '') + icon('next') + '</button></div>';
+    return;
+  }
+  var due = dueList().length + Object.keys(state.miss).length;
+  var tabs = [['home', 'book', 'Study'], ['formulas', 'sigma', 'Formulas'], ['review', 'repeat', 'Review'], ['more', 'more', 'More']];
+  var active = ['topic', 'reading', 'miss'].indexOf(cur.name) >= 0 ? (cur.name === 'miss' ? 'review' : 'home') : cur.name;
+  dock.className = 'dock tabs';
+  dock.innerHTML = '<div class="wrap">' + tabs.map(function (t) {
+    return '<button class="tab" data-act="tab:' + t[0] + '"' + (active === t[0] ? ' aria-current="page"' : '') + '>' + icon(t[1]) + '<span>' + t[2] + '</span>' + (t[0] === 'review' && due ? '<span class="badge">' + due + '</span>' : '') + '</button>';
+  }).join('') + '</div>';
+}
+
+function homeView() {
+  var done = doneCount(), total = MODS.length, left = total - done, t = today();
+  var daysLeft = daysBetween(t, state.target), weeks = daysLeft / 7;
+  var last7 = MODS.filter(function (id) { var o = ms(id); return o.st === 'done' && daysBetween(o.done, t) < 7 && daysBetween(o.done, t) >= 0; }).length;
+  var rd = SYL.filter(function (r) { return readingDone(r.n); }).length;
+  var pace = left === 0 ? 'All modules read. Keep revising.' : daysLeft <= 0 ? 'Target date (' + fmtDate(state.target) + ') has passed. Set a new one in More.' :
+    'Target ' + fmtDate(state.target) + ' · ' + daysLeft + ' days left · about ' + (left / Math.max(weeks, 1 / 7)).toFixed(1) + ' modules a week';
+  var h = '<div class="card"><div class="big">' + done + ' <span>of ' + total + ' modules</span></div><div class="bar" style="margin:12px 0 10px"><i style="width:' + (done / total * 100).toFixed(1) + '%"></i></div>' +
+    '<p class="small" style="margin:0">' + esc(pace) + '</p><p class="small muted" style="margin:4px 0 0">' + rd + ' of ' + SYL.length + ' readings complete · last 7 days: ' + last7 + ' modules</p></div>';
+  if (isIOSSafari() && !(state.flags.a2hsHide && daysBetween(state.flags.a2hsHide, t) < 7))
+    h += '<div class="banner"><b>Add it to your Home Screen.</b> Safari can clear a website\'s saved progress after 7 days without a visit; the Home Screen app keeps it. Tap Share, then Add to Home Screen, and use only that icon.<div class="btns"><button class="btn" data-act="hide:a2hsHide">Not now</button></div></div>';
+  if (done >= 3 && (!state.flags.lastBackup || daysBetween(state.flags.lastBackup, t) >= 14) && !(state.flags.bkHide && daysBetween(state.flags.bkHide, t) < 7))
+    h += '<div class="banner"><b>Back up your progress.</b> ' + (state.flags.lastBackup ? 'Last backup ' + fmtDate(state.flags.lastBackup) + '.' : 'No backup yet.') + ' It lives only on this phone.<div class="btns"><button class="btn pri" data-act="tab:more">Back up</button><button class="btn" data-act="hide:bkHide">Not now</button></div></div>';
+  var nx = nextUp();
+  if (nx) {
+    var m = MOD[nx], r = byN[m.n], has = !!CMOD[nx], o = ms(nx);
+    var sub = has ? m.los.length + ' LOS · ' + exCount(nx) + ' worked examples · ' + mPages(m) : 'Outline only · study it from ' + mPages(m);
+    h += '<h2>' + (o.st === 'doing' ? 'Continue' : 'Next up') + '</h2><div class="card"><div class="kicker">R' + m.n + ' · ' + esc(r.title) + '</div><h3>' + esc(m.id + ' ' + m.title) + '</h3><p class="small muted">' + esc(sub) + '</p><button class="btn pri full" data-act="open:' + nx + '">' + (o.st === 'doing' ? 'Continue where you stopped' : 'Start') + '</button></div>';
+  }
+  var dl = dueList().length, ml = Object.keys(state.miss).length;
+  if (dl || ml) h += '<button class="card row" style="width:100%;text-align:left" data-act="tab:review">' + icon('repeat') + '<div class="grow"><b>Review</b><div class="small muted">' + [dl ? dl + ' module' + (dl > 1 ? 's' : '') + ' due' : '', ml ? ml + ' missed item' + (ml > 1 ? 's' : '') + ' to retry' : ''].filter(Boolean).join(' · ') + '</div></div>' + icon('next') + '</button>';
+  h += '<h2>Topics, in book order</h2><div class="list">' + TOPICS.map(function (tp) {
+    var ids = []; SYL.forEach(function (r) { if (r.topic === tp.code) r.modules.forEach(function (m) { ids.push(m.id); }); });
+    var d = ids.filter(function (id) { return ms(id).st === 'done'; }).length, notes = ids.filter(function (id) { return CMOD[id]; }).length;
+    return '<button class="li" data-act="topic:' + tp.code + '"><div class="grow"><div class="t">' + esc(tp.name) + '</div><div class="s">' + d + ' of ' + ids.length + ' modules read · weight ' + esc(tp.weight) + (notes ? ' · notes ready' : '') + '</div><div class="bar" style="margin-top:6px"><i style="width:' + (d / ids.length * 100).toFixed(1) + '%"></i></div></div>' + icon('next') + '</button>';
+  }).join('') + '</div>';
+  return h;
+}
+function chip(id) {
+  var o = ms(id);
+  if (o.st === 'done') return '<span class="chip ' + (o.conf === 'solid' ? 'done' : o.conf) + '">' + (o.conf === 'solid' ? 'Read' : o.conf === 'shaky' ? 'Shaky' : 'Lost') + '</span>';
+  if (o.st === 'doing') return '<span class="chip">Reading</span>';
+  return CMOD[id] ? '' : '<span class="chip plain">Outline</span>';
+}
+function topicView(code) {
+  var tp = topicOf(code), rr = SYL.filter(function (r) { return r.topic === code; });
+  return '<p class="small muted">Exam weight ' + esc(tp.weight) + ' · ' + rr.length + ' readings</p><div class="list">' + rr.map(function (r) {
+    var d = r.modules.filter(function (m) { return ms(m.id).st === 'done'; }).length;
+    return '<button class="li" data-act="reading:' + r.n + '"><div class="grow"><div class="t">R' + r.n + ' · ' + esc(r.title) + '</div><div class="s">' + esc(rPages(r)) + ' · ' + d + ' of ' + r.modules.length + ' modules read' + (C[r.n] ? ' · notes' : '') + '</div></div>' + icon('next') + '</button>';
+  }).join('') + '</div>';
+}
+function readingView(n) {
+  var r = byN[n], c = C[n];
+  var h = '<div class="kicker">' + esc(topicOf(r.topic).name) + ' · ' + esc(rPages(r)) + '</div><h3>' + esc(r.title) + '</h3>';
+  if (c) h += '<div class="card read"><p>' + inl(c.one) + '</p></div>';
+  else h += '<div class="card"><p style="margin:0">Notes for this reading come in a later batch. Each module below shows its LOS and pages; read it in the book, then mark it so your pace stays right.</p></div>';
+  h += '<h2>Modules</h2><div class="list">' + r.modules.map(function (m) {
+    var losTxt = m.los.map(function (L) { return L.id + (L.cont ? ' (cont.)' : ''); }).join(', ');
+    return '<button class="li" data-act="open:' + m.id + '"><div class="grow"><div class="t">' + esc(m.id + ' ' + m.title) + '</div><div class="s">p. ' + m.page + '–' + m.end + ' · LOS ' + esc(losTxt) + (CMOD[m.id] ? ' · ' + exCount(m.id) + ' examples' : '') + '</div></div>' + chip(m.id) + '</button>';
+  }).join('') + '</div>';
+  return h;
+}
+
+// ----- module (the reading view) -----
+function moduleView(id, mode) {
+  var m = MOD[id], r = byN[m.n], c = CMOD[id], o = ms(id);
+  var h = '<div class="kicker">R' + m.n + ' · ' + esc(r.title) + '</div><h3>' + esc((mode === 'rev' ? 'Revise ' : '') + m.id + ' ' + m.title) + '</h3><div class="kicker">' + esc(mPages(m)) + ' ' + chip(id) + '</div>';
+  if (!c) {
+    h += '<div class="card" style="margin-top:12px"><p>Notes for this module come in a later batch. Read it in the book:</p><ul class="mods">' + m.los.map(function (L) { return '<li><span>LOS ' + L.id + (L.cont ? ' (continued)' : '') + (L.ex ? ' · ' + L.ex + ' example' + (L.ex > 1 ? 's' : '') : '') + '</span><span>p. ' + L.page + '</span></li>'; }).join('') + '</ul></div>';
+    return h + doneBlock(id, 'mark');
+  }
+  if (c.los.length > 1 && mode === 'read') h += '<div class="jump">' + c.los.map(function (L) { return '<button class="btn" data-act="goto:los-' + L.id.replace('.', '-') + '-' + id.replace('.', '-') + '">LOS ' + L.id + '</button>'; }).join('') + '<button class="btn" data-act="goto:quiz-' + id.replace('.', '-') + '">Quiz</button></div>';
+  c.los.forEach(function (L) {
+    h += '<section class="los" id="los-' + L.id.replace('.', '-') + '-' + id.replace('.', '-') + '"><div class="loshead"><span>LOS ' + L.id + (L.cont ? ' continued' : '') + '</span><span class="pg">p. ' + L.page + '</span></div>';
+    if (L.can) h += '<p class="can">Be able to: ' + inl(L.can) + '</p>';
+    if (mode === 'read') L.parts.forEach(function (p, i) { h += partHtml(p, id, i); });
+    else L.parts.forEach(function (p, i) { if (p.f) h += partHtml({ h: p.h, page: p.page, f: p.f, where: p.where }, id, i); });
+    h += '<div class="keys"><b class="k">Key points</b><ul>' + L.key.map(function (k) { return '<li>' + inl(k) + '</li>'; }).join('') + '</ul></div></section>';
+  });
+  h += '<section class="los" id="quiz-' + id.replace('.', '-') + '"><div class="loshead"><span>Module quiz</span><span class="pg">' + c.quiz.length + ' questions</span></div><p class="can">Every option is explained after you answer.</p>' + c.quiz.map(function (q) { return qHtml(q); }).join('') + '</section>';
+  if (mode === 'rev') return h + '<h2>How did the revision go?</h2>' + (cur.rated && o.due ? '<div class="card"><p style="margin:0">Next revision ' + fmtDate(o.due) + '.</p></div><button class="btn pri full" data-act="tab:review">Back to review</button>' : confButtons('revrate:' + id));
+  return h + doneBlock(id, 'finish');
+}
+function doneBlock(id, act) {
+  var o = ms(id), h = '<section class="los"><div class="loshead"><span>Done with module ' + id + '?</span></div>';
+  if (o.st === 'done') {
+    var nx = nextMod(id);
+    h += '<p class="can">Marked ' + esc(o.conf) + ' on ' + fmtDate(o.done) + '. Next revision ' + fmtDate(o.due) + '.</p><div class="btns">' + (nx ? '<button class="btn pri" data-act="mod:' + nx + '">Next: ' + esc(nx) + '</button>' : '') + '<button class="btn" data-act="unmark:' + id + '">Mark not read</button></div>';
+  } else h += '<p class="can">How does it feel? This sets when it comes back for revision.</p>' + confButtons(act + ':' + id);
+  return h + '</section>';
+}
+function confButtons(act) {
+  return '<div class="conf"><button class="btn" data-act="' + act + ':solid">Solid<small>revise in 7 days</small></button><button class="btn" data-act="' + act + ':shaky">Shaky<small>in 3 days</small></button><button class="btn" data-act="' + act + ':lost">Lost<small>tomorrow</small></button></div>';
+}
+function formulaHtml(p) {
+  return '<div class="formula">' + p.f.map(function (l) { return '<div class="fl">' + inl(l) + '</div>'; }).join('') + '</div>' +
+    (p.where && p.where.length ? '<dl class="where">' + p.where.map(function (w) { return '<dt>' + inl(w[0]) + '</dt><dd>' + inl(w[1]) + '</dd>'; }).join('') + '</dl>' : '');
+}
+function partId(mod, i, p) { return 'p-' + mod.replace('.', '-') + '-' + (p.id || ('t' + p.page + '-' + i)); }
+function partHtml(p, mod, i) {
+  var h = '<div class="part" id="' + partId(mod, i, p) + '">';
+  if (p.t === 'example') return h + exampleHtml(p) + '</div>';
+  if (p.t === 'table') return h + '<h4>' + inl(p.title) + '<span class="pg">p. ' + p.page + '</span></h4><div class="tbl"><table><thead><tr>' + p.rows[0].map(function (x) { return '<th>' + inl(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + p.rows.slice(1).map(function (row) { return '<tr>' + row.map(function (x) { return '<td' + (String(x).length <= 7 ? ' class="nw"' : '') + '>' + inl(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div></div>';
+  if (p.t === 'tip') return h + '<div class="tip">' + inl(p.body) + '</div></div>';
+  h += '<h4>' + inl(p.h) + '<span class="pg">p. ' + p.page + '</span></h4>';
+  if (p.body) h += '<div class="read">' + md(p.body) + '</div>';
+  if (p.f) h += formulaHtml(p);
+  return h + '</div>';
+}
+function fmtNum(x, dp) { return (x < 0 ? '−' : '') + Math.abs(x).toFixed(dp); }
+function exampleHtml(p) {
+  var u = ui.ex[p.id] || (ui.ex[p.id] = { val: '', res: null, shown: 0 });
+  var rec = state.ex[p.id];
+  var h = '<div class="ex"><div class="exk">Worked example · p. ' + p.page + (p.ref ? ' · like the book\'s "' + esc(p.ref) + '"' : '') + '</div><p>' + inl(p.setup) + '</p><p class="ask">' + inl(p.ask) + '</p>';
+  h += '<form class="ansrow" data-form="ex:' + p.id + '" autocomplete="off"><button type="button" class="pm" data-act="neg:' + p.id + '" aria-label="Switch sign">±</button><input id="in-' + p.id + '" inputmode="decimal" enterkeyhint="done" aria-label="Your answer" placeholder="Your answer" value="' + esc(u.val) + '"><span class="unit">' + esc(p.unit) + '</span><button class="btn pri" type="submit">Check</button></form>';
+  if (u.res) {
+    var ans = (p.unit === '$' || p.unit === '€' || p.unit === '£' || p.unit === '¥' ? p.unit : '') + fmtNum(p.answer, p.dp) + (p.unit === '%' ? '%' : p.unit === 'x' ? 'x' : '');
+    var msg = { ok: 'Correct. Answer: ' + ans, close: 'Close, a rounding difference. Answer: ' + ans, pct: 'Correct, entered as a percentage. Answer: ' + ans, dec: 'Correct, entered as a decimal. Answer: ' + ans, no: 'Not yet. Try again, or open the steps.', bad: 'Type a number, e.g. 4.69' }[u.res];
+    h += '<div class="result ' + (u.res === 'no' || u.res === 'bad' ? 'no' : u.res === 'close' ? 'close' : 'ok') + '" role="status">' + esc(msg) + '</div>';
+  } else if (rec) h += '<p class="small muted">' + (rec.ok ? 'You solved this before.' : 'You missed this before.') + '</p>';
+  if (u.shown > 0) h += '<ol class="steps">' + p.steps.slice(0, u.shown).map(function (s) { return '<li>' + inl(s) + '</li>'; }).join('') + '</ol>';
+  if (u.shown >= p.steps.length && p.keys) h += '<p class="keysline">BA II Plus: ' + esc(p.keys) + '</p>';
+  var solved = u.res && u.res !== 'no' && u.res !== 'bad';
+  if (u.shown < p.steps.length) h += '<div class="btns" style="margin-top:10px"><button class="btn" data-act="step:' + p.id + '">' + (u.shown === 0 ? (solved ? 'Show the steps' : 'Stuck? Show step 1') : 'Next step') + '</button>' + (u.shown > 0 ? '<button class="btn" data-act="allsteps:' + p.id + '">All steps</button>' : '') + '</div>';
+  return h + '</div>';
+}
+function qHtml(q, showMod) {
+  var u = ui.ck[q.id];
+  var h = '<div class="q">' + (showMod ? '<div class="small muted">Module ' + esc(KNOWN[q.id].mod) + '</div>' : '') + '<div class="qt">' + inl(q.q) + '</div>';
+  h += q.o.map(function (opt, j) {
+    var cls = '', why = '';
+    if (u != null) { cls = j === q.a ? ' right' : (j === u ? ' wrong' : ''); why = '<span class="why">' + (j === q.a ? 'Correct. ' : j === u ? 'Your choice. ' : '') + inl(q.why[j]) + '</span>'; }
+    return '<button class="opt' + cls + '" data-act="ans:' + q.id + ':' + j + '"' + (u != null ? ' disabled' : '') + '><span class="L">' + 'ABC'[j] + '</span><span>' + inl(opt) + why + '</span></button>';
+  }).join('');
+  if (u != null && u !== q.a) h += '<div class="result no" role="status">Saved to your missed items.</div>';
+  return h + '</div>';
+}
+function missView() {
+  var ids = cur.ids || [];
+  if (!ids.length) return '<div class="card"><p style="margin:0">Nothing missed.</p></div>';
+  var left = ids.filter(function (id) { return state.miss[id]; }).length;
+  var h = '<p class="small muted">' + ids.length + ' items · ' + left + ' still to get right. Anything you answer correctly here leaves the list.</p>';
+  ids.forEach(function (id) { var k = KNOWN[id]; if (!k) return; h += k.kind === 'ck' ? qHtml(k.ref, true) : '<div class="part"><div class="small muted">Module ' + esc(k.mod) + '</div>' + exampleHtml(k.ref) + '</div>'; });
+  return h + '<button class="btn pri full" data-act="tab:review">Done</button>';
+}
+function formulasView() {
+  var q = (ui.fq || '').trim().toLowerCase();
+  var h = '<label class="sr" for="fq">Search formulas</label><input id="fq" class="search" type="search" placeholder="Search formulas, e.g. variance" value="' + esc(ui.fq || '') + '" data-input="fq">';
+  var any = false;
+  Object.keys(C).map(Number).sort(function (a, b) { return a - b; }).forEach(function (n) {
+    var items = [];
+    C[n].mods.forEach(function (mod) {
+      mod.los.forEach(function (L) {
+        L.parts.forEach(function (p, i) {
+          if (!p.f) return;
+          var hay = (p.h + ' ' + p.f.join(' ') + ' ' + (p.where || []).map(function (w) { return w.join(' '); }).join(' ') + ' ' + byN[n].title + ' ' + mod.id).toLowerCase().replace(/[_^{}*]/g, '');
+          if (q && hay.indexOf(q) < 0) return;
+          items.push('<button class="fitem" data-act="at:' + mod.id + ':' + partId(mod.id, i, p) + '"><div class="ft">' + inl(p.h) + ' <span class="pg">' + mod.id + ' · p. ' + p.page + '</span></div><div class="formula" style="margin:0">' + p.f.map(function (l) { return '<div class="fl">' + inl(l) + '</div>'; }).join('') + '</div></button>');
+        });
+      });
+    });
+    if (items.length) { any = true; h += '<div class="fgroup"><h4>R' + n + ' · ' + esc(byN[n].title) + '</h4>' + items.join('') + '</div>'; }
+  });
+  if (!any) h += '<p class="muted">' + (q ? 'No formula matches "' + esc(ui.fq) + '".' : 'No formulas yet.') + '</p>';
+  return h;
+}
+function reviewView() {
+  var due = dueList(), ml = Object.keys(state.miss).length, t = today();
+  var h = '<h2 style="margin-top:4px">Missed items</h2><div class="card"><p>' + (ml ? ml + ' item' + (ml > 1 ? 's' : '') + ' you got wrong or needed help with.' : 'Nothing missed. Wrong answers, and examples where you opened the steps first, land here.') + '</p>' + (ml ? '<button class="btn pri full" data-act="miss">Practise them</button>' : '') + '</div>';
+  h += '<h2>Modules due for revision</h2>';
+  if (due.length) h += '<div class="list">' + due.map(function (id) { var o = ms(id), m = MOD[id]; return '<button class="li" data-act="' + (CMOD[id] ? 'rev:' : 'open:') + id + '"><div class="grow"><div class="t">' + esc(id + ' ' + m.title) + '</div><div class="s">R' + m.n + ' · ' + (o.due < t ? 'overdue since ' + fmtDate(o.due) : 'due today') + (CMOD[id] ? ' · key points, formulas, quiz' : ' · from the book') + '</div></div>' + chip(id) + '</button>'; }).join('') + '</div>';
+  else h += '<div class="card"><p style="margin:0">Nothing due today.</p></div>';
+  var up = MODS.filter(function (id) { var o = ms(id); return o.st === 'done' && o.due > t; }).sort(function (a, b) { return state.m[a].due < state.m[b].due ? -1 : 1; }).slice(0, 6);
+  if (up.length) h += '<h2>Coming up</h2><div class="list">' + up.map(function (id) { return '<button class="li" data-act="open:' + id + '"><div class="grow"><div class="t">' + esc(id + ' ' + MOD[id].title) + '</div><div class="s">' + fmtDate(state.m[id].due) + '</div></div></button>'; }).join('') + '</div>';
+  return h;
+}
+function moreView() {
+  var h = '<h2 style="margin-top:4px">First-pass target</h2><div class="card"><label class="f" for="tgt">Finish reading all modules by</label><input id="tgt" type="date" value="' + esc(state.target) + '" data-input="target"></div>';
+  h += '<h2>Appearance</h2><div class="card"><label class="f" for="thm">Theme</label><select id="thm" data-input="theme">' + [['auto', 'Match the phone'], ['light', 'Light'], ['dark', 'Dark']].map(function (o) { return '<option value="' + o[0] + '"' + (state.theme === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>';
+  h += '<h2>Backup</h2><div class="card"><p class="small">Progress lives only in this browser on this phone. ' + (state.flags.lastBackup ? 'Last backup: ' + fmtDate(state.flags.lastBackup) + '.' : 'No backup yet.') + '</p><div class="btns"><button class="btn pri" data-act="backup">Make backup code</button>' + (CONFIG.preview ? '' : '<button class="btn" data-act="download">Save as file</button>') + '</div>' +
+    '<label class="f" for="bk">Backup code</label><textarea id="bk" data-input="bk" placeholder="Paste a backup code here to restore">' + esc(ui.bk || '') + '</textarea><div class="btns" style="margin-top:8px"><button class="btn" data-act="copy">Copy</button><button class="btn" data-act="restore">Restore from code</button></div>' +
+    '<label class="f" for="bkf">Or restore from a file</label><input id="bkf" type="file" accept=".txt,.json,text/plain,application/json" data-input="bkfile">';
+  if (ui.pending) h += '<div class="banner" role="status">This backup holds ' + ui.pending.done + ' modules read' + (ui.pending.date ? ', last one on ' + fmtDate(ui.pending.date) : '') + '. Replace everything on this phone with it?<div class="btns"><button class="btn pri" data-act="replace">Replace</button><button class="btn" data-act="cancelrestore">Cancel</button></div></div>';
+  if (ui.msg) h += '<div class="result ' + (ui.msgOk ? 'ok' : 'no') + '" role="status">' + esc(ui.msg) + '</div>';
+  h += '</div><h2>About</h2><div class="card small"><p>Notes ready for ' + Object.keys(C).length + ' of ' + SYL.length + ' readings (' + Object.keys(CMOD).length + ' of ' + MODS.length + ' modules). Content updated ' + fmtDate(D.updated) + ' ' + D.updated.slice(0, 4) + '.</p><p>The notes follow SchweserNotes 2027 Level I module by module and LOS by LOS, with each section\'s PDF page. The wording and every example are written fresh for this app; each worked example parallels the book\'s example on the same page, with different numbers. Every answer is recalculated when the app is built.</p><p style="margin:0">Page numbers are PDF pages in Books 1–4.</p></div>';
+  h += '<h2>Reset</h2><div class="card"><p class="small">Deletes all progress on this phone.</p><button class="btn full" data-act="reset">' + (ui.confirmReset ? 'Tap again to delete everything' : 'Reset progress') + '</button></div>';
+  return h;
+}
+
+// ---------- actions ----------
+var lastAct = { a: '', t: 0 };
+function handle(act) {
+  var t = Date.now();
+  if (act === lastAct.a && t - lastAct.t < 350) return;
+  lastAct = { a: act, t: t };
+  var p = act.split(':'), a = p[0];
+  if (a !== 'reset') ui.confirmReset = false;
+  if (a === 'back') { if (history.state && history.length > 1 && cur.name !== 'home') history.back(); else go({ name: 'home' }, true); return; }
+  if (a === 'tab') { ui.msg = ''; ui.pending = null; go({ name: p[1] }, ['formulas', 'review', 'more'].indexOf(cur.name) >= 0); return; }
+  if (a === 'topic') { if (topicOf(p[1])) go({ name: 'topic', code: p[1] }); return; }
+  if (a === 'reading') { var rn = +p[1]; if (byN[rn]) go({ name: 'reading', n: rn }, cur.name === 'module'); return; }
+  if (a === 'open' || a === 'mod') {
+    var id = p.slice(1).join(':'); if (!MOD[id]) return;
+    mutate(function (s) { s.last = id; if (ms(id).st === 'new' && CMOD[id]) s.m[id] = { st: 'doing', conf: null, done: null, due: null, ivl: null }; });
+    go({ name: 'module', id: id, mode: 'read', resume: a === 'open' }, a === 'mod' && cur.name === 'module'); return;
+  }
+  if (a === 'at') { var mid = p[1]; if (!MOD[mid]) return; go({ name: 'module', id: mid, mode: 'read', at: p[2] }); return; }
+  if (a === 'goto') { var el = document.getElementById(p[1]); if (el) el.scrollIntoView({ behavior: 'smooth' }); return; }
+  if (a === 'rev') { var rv = p.slice(1).join(':'); if (!CMOD[rv]) return; resetUi(rv); go({ name: 'module', id: rv, mode: 'rev' }); return; }
+  if (a === 'miss') { var ids = Object.keys(state.miss).sort(function (x, y) { return state.miss[x] < state.miss[y] ? -1 : state.miss[x] > state.miss[y] ? 1 : (MODS.indexOf(KNOWN[x].mod) - MODS.indexOf(KNOWN[y].mod)) || (x < y ? -1 : 1); }); if (!ids.length) return; ids.forEach(function (i) { delete ui.ex[i]; delete ui.ck[i]; }); go({ name: 'miss', ids: ids }); return; }
+  if (a === 'step' || a === 'allsteps') {
+    var eid = p.slice(1).join(':'), k = KNOWN[eid]; if (!k || k.kind !== 'ex') return;
+    var u = ui.ex[eid] || (ui.ex[eid] = { val: '', res: null, shown: 0 });
+    if (u.shown >= k.ref.steps.length) return;
+    var solved = u.res && u.res !== 'no' && u.res !== 'bad';
+    if (u.shown === 0 && !solved) mutate(function (s) { s.miss[eid] = today(); if (!s.ex[eid]) s.ex[eid] = { ok: false, n: 0 }; });
+    u.shown = a === 'allsteps' ? k.ref.steps.length : u.shown + 1; keepPlace(render); return;
+  }
+  if (a === 'neg') {
+    var nid = p.slice(1).join(':'), inp = document.getElementById('in-' + nid); if (!inp) return;
+    var vv = inp.value.trim().replace(/^[−–—]/, '-'); inp.value = vv.charAt(0) === '-' ? vv.slice(1) : '-' + vv;
+    (ui.ex[nid] || (ui.ex[nid] = { val: '', res: null, shown: 0 })).val = inp.value; inp.focus(); return;
+  }
+  if (a === 'ans') {
+    var qid = p[1], j = +p[2], kq = KNOWN[qid]; if (!kq || kq.kind !== 'ck' || !(j >= 0 && j < 3)) return;
+    if (ui.ck[qid] != null) return;
+    ui.ck[qid] = j; var ok = j === kq.ref.a;
+    mutate(function (s) { var prev = s.ck[qid]; s.ck[qid] = { ok: ok, n: (prev ? prev.n : 0) + 1 }; if (!ok) s.miss[qid] = today(); else if (cur.name === 'miss' || (cur.name === 'module' && cur.mode === 'rev')) delete s.miss[qid]; });
+    keepPlace(render); return;
+  }
+  if (a === 'finish' || a === 'mark') {
+    var fid = p[1], conf = p[2]; if (!MOD[fid] || !IVL[conf]) return;
+    mutate(function (s) { var iv = schedule(null, conf, false); s.m[fid] = { st: 'done', conf: conf, done: today(), due: addDays(today(), iv), ivl: iv }; s.log[today()] = (s.log[today()] || 0) + 1; });
+    keepPlace(render); return;
+  }
+  if (a === 'unmark') { var un = p[1]; if (!MOD[un]) return; mutate(function (s) { delete s.m[un]; }); keepPlace(render); return; }
+  if (a === 'revrate') {
+    var rid = p[1], c2 = p[2]; if (!MOD[rid] || !IVL[c2]) return;
+    mutate(function (s) { var o = ms(rid), iv = schedule(o.ivl, c2, true); s.m[rid] = { st: 'done', conf: c2, done: o.done || today(), due: addDays(today(), iv), ivl: iv }; });
+    if (cur.name === 'module' && cur.mode === 'rev' && cur.id === rid) { cur = Object.assign({}, cur, { rated: true }); try { history.replaceState(cur, ''); } catch (e) {} }
+    keepPlace(render); return;
+  }
+  if (a === 'hide') { var f = p[1]; if (['a2hsHide', 'bkHide'].indexOf(f) < 0) return; mutate(function (s) { s.flags[f] = today(); }); render(); return; }
+  if (a === 'backup') { makeCode().then(function (code) { ui.bk = code; ui.msg = 'Backup code ready. Copy it somewhere safe, e.g. a note to yourself.'; ui.msgOk = true; mutate(function (s) { s.flags.lastBackup = today(); }); render(); }); return; }
+  if (a === 'copy') { var ta = document.getElementById('bk'); if (!ta || !ta.value) return; ta.select(); try { (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).then(function () { ui.msg = 'Copied.'; ui.msgOk = true; render(); }, function () { try { document.execCommand('copy'); } catch (e) {} }); } catch (e) {} return; }
+  if (a === 'restore') { var code = (document.getElementById('bk') || {}).value || ''; prepareRestore(code.trim()); return; }
+  if (a === 'replace') { if (!ui.pending) return; state = ui.pending.state; save(); ui.ex = {}; ui.ck = {}; ui.msg = 'Restored: ' + doneCount() + ' modules read.'; ui.msgOk = true; ui.pending = null; render(); return; }
+  if (a === 'cancelrestore') { ui.pending = null; ui.msg = 'Nothing was changed.'; ui.msgOk = true; render(); return; }
+  if (a === 'download') { makeCode().then(function (code) { var b = new Blob([code], { type: 'text/plain' }), url = URL.createObjectURL(b), el = document.createElement('a'); el.href = url; el.download = 'l1-notes-backup-' + today() + '.txt'; document.body.appendChild(el); el.click(); setTimeout(function () { URL.revokeObjectURL(url); el.remove(); }, 1000); mutate(function (s) { s.flags.lastBackup = today(); }); render(); }); return; }
+  if (a === 'reset') { if (!ui.confirmReset) { ui.confirmReset = true; render(); lastAct = { a: '', t: 0 }; return; } ui.confirmReset = false; state = fresh(); save(); ui.ex = {}; ui.ck = {}; ui.msg = 'Progress deleted.'; ui.msgOk = true; render(); return; }
+  if (a === 'update') { if (waitingWorker) waitingWorker.postMessage('skipWaiting'); else location.reload(); return; }
+}
+function keepPlace(fn) { var y = window.scrollY; fn(); window.scrollTo(0, y); }
+function resetUi(id) { var c = CMOD[id]; c.quiz.forEach(function (q) { delete ui.ck[q.id]; }); c.los.forEach(function (L) { L.parts.forEach(function (p) { if (p.t === 'example') delete ui.ex[p.id]; }); }); }
+
+function grade(p, raw) {
+  var t = String(raw).trim().replace(/[−–—]/g, '-').replace(/[,\s%$€£¥x]/g, '');
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)) return 'bad';
+  var x = parseFloat(t), ans = p.answer, d = Math.abs(x - ans);
+  if (d <= p.tol) return 'ok';
+  if (p.unit === '' && Math.abs(ans) < 1 && Math.abs(x / 100 - ans) <= p.tol) return 'pct';
+  if (p.unit === '%' && Math.abs(x * 100 - ans) <= p.tol && Math.abs(ans) >= 0.5) return 'dec';
+  if (d <= Math.max(p.tol * 5, Math.abs(ans) * 0.004)) return 'close';
+  return 'no';
+}
+function submitEx(id) {
+  var k = KNOWN[id]; if (!k || k.kind !== 'ex') return;
+  var inp = document.getElementById('in-' + id), raw = inp ? inp.value : '';
+  var u = ui.ex[id] || (ui.ex[id] = { val: '', res: null, shown: 0 });
+  u.val = raw; u.res = grade(k.ref, raw);
+  if (u.res !== 'bad') {
+    var good = u.res !== 'no', helped = u.shown > 0;
+    mutate(function (s) { var prev = s.ex[id]; s.ex[id] = { ok: good || !!(prev && prev.ok), n: (prev ? prev.n : 0) + 1 }; if (!good) s.miss[id] = today(); else if (!helped && (cur.name === 'miss' || (cur.name === 'module' && cur.mode === 'rev'))) delete s.miss[id]; });
+  }
+  keepPlace(render);
+  var again = document.getElementById('in-' + id); if (again && u.res === 'no') again.focus({ preventScroll: true });
+}
+
+// ---------- backup ----------
+function b64FromBytes(b) { var s = ''; for (var i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); }
+function bytesFromB64(b) { var s = atob(b), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+function makeCode() {
+  var bytes = new TextEncoder().encode(JSON.stringify(state));
+  if (typeof CompressionStream === 'function') {
+    var cs = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+    return new Response(cs).arrayBuffer().then(function (buf) { return 'L1N1.' + b64FromBytes(new Uint8Array(buf)); }, function () { return 'L1N0.' + b64FromBytes(bytes); });
+  }
+  return Promise.resolve('L1N0.' + b64FromBytes(bytes));
+}
+function decodeCode(code) {
+  code = code.replace(/\s+/g, '');
+  if (/^L1N0\./.test(code)) return Promise.resolve(new TextDecoder().decode(bytesFromB64(code.slice(5))));
+  if (/^L1N1\./.test(code)) {
+    if (typeof DecompressionStream !== 'function') return Promise.reject(new Error('This browser can\'t unpack compressed codes.'));
+    return new Response(new Blob([bytesFromB64(code.slice(5))]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  }
+  if (/^\{/.test(code)) return Promise.resolve(code);
+  return Promise.reject(new Error('That isn\'t an L1 Notes backup code.'));
+}
+function prepareRestore(code) {
+  ui.pending = null;
+  if (!code) { ui.msg = 'Paste a backup code first.'; ui.msgOk = false; render(); return; }
+  Promise.resolve().then(function () { return decodeCode(code); }).then(function (txt) {
+    var obj = JSON.parse(txt);
+    if (!obj || typeof obj !== 'object' || !(obj.v === 1 || obj.v === 2) || (typeof obj.m !== 'object' && typeof obj.r !== 'object')) throw new Error('The code is damaged or from another app.');
+    var s = normalize(obj), done = 0, last = null;
+    Object.keys(s.m).forEach(function (id) { if (s.m[id].st === 'done') { done++; if (!last || s.m[id].done > last) last = s.m[id].done; } });
+    ui.pending = { state: s, done: done, date: last }; ui.msg = ''; render();
+  }).catch(function (e) { ui.msg = (e && e.message && e.message.length < 120 && !/JSON|token|atob|decode|Invalid|base64/i.test(e.message)) ? e.message : 'That code couldn\'t be read. Nothing was changed.'; ui.msgOk = false; render(); });
+}
+
+// ---------- events ----------
+document.addEventListener('click', function (e) { var el = e.target.closest('[data-act]'); if (!el || el.disabled) return; e.preventDefault(); handle(el.getAttribute('data-act')); });
+document.addEventListener('submit', function (e) { var f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); var p = f.getAttribute('data-form'); if (p.indexOf('ex:') === 0) submitEx(p.slice(3)); });
+document.addEventListener('input', function (e) {
+  var el = e.target, k = el.getAttribute && el.getAttribute('data-input');
+  if (el.id && el.id.indexOf('in-') === 0) { var id = el.id.slice(3); (ui.ex[id] || (ui.ex[id] = { val: '', res: null, shown: 0 })).val = el.value; return; }
+  if (k === 'fq') { ui.fq = el.value; ui.fqFocus = true; render(); return; }
+  if (k === 'bk') { ui.bk = el.value; return; }
+});
+document.addEventListener('change', function (e) {
+  var el = e.target, k = el.getAttribute && el.getAttribute('data-input');
+  if (k === 'target') { if (isYmd(el.value)) { mutate(function (s) { s.target = el.value; }); render(); } return; }
+  if (k === 'theme') { mutate(function (s) { s.theme = ['auto', 'light', 'dark'].indexOf(el.value) >= 0 ? el.value : 'auto'; }); render(); return; }
+  if (k === 'bkfile') { var f = el.files && el.files[0]; if (!f) return; if (f.size > 2e6) { ui.msg = 'That file is too big to be a backup.'; ui.msgOk = false; render(); return; } f.text().then(function (t) { prepareRestore(t.trim()); }); return; }
+});
+var scrollTimer = null;
+window.addEventListener('scroll', function () { if (scrollTimer) return; scrollTimer = setTimeout(function () { scrollTimer = null; rememberScroll(); }, 1500); }, { passive: true });
+window.addEventListener('storage', function (e) { if (e.key === CONFIG.key) { var s = readStore(); if (s) { state = s; keepPlace(render); } } });
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState === 'hidden') { rememberScroll(); return; }
+  var s = readStore(); if (s) state = s; keepPlace(render);
+});
+window.addEventListener('pagehide', rememberScroll);
+
+// ---------- offline + updates ----------
+var waitingWorker = null;
+if (!CONFIG.preview && 'serviceWorker' in navigator && /github\.io$|^localhost$/.test(location.hostname)) {
+  navigator.serviceWorker.register('sw.js').then(function (reg) {
+    function track(w) { if (!w) return; w.addEventListener('statechange', function () { if (w.state === 'installed' && navigator.serviceWorker.controller) { waitingWorker = w; ui.update = true; keepPlace(render); } }); }
+    if (reg.waiting && navigator.serviceWorker.controller) { waitingWorker = reg.waiting; ui.update = true; keepPlace(render); }
+    track(reg.installing); reg.addEventListener('updatefound', function () { track(reg.installing); });
+  }).catch(function () {});
+  var reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () { if (waitingWorker && !reloaded) { reloaded = true; location.reload(); } });
+}
+
+// ---------- start ----------
+try { history.replaceState(cur, ''); } catch (e) {}
+save(); render();
+window.__L1 = {
+  get state() { return state; }, get cur() { return cur; }, handle: handle, go: go, render: render, today: today,
+  setNow: function (d) { NOW_OVERRIDE = d; }, grade: grade, normalize: normalize, decodeCode: decodeCode, makeCode: makeCode,
+  submitEx: submitEx, version: CONFIG.version, known: function () { return Object.keys(KNOWN); }, mods: MODS
+};
+})();
+</script>
+</body>
+</html>
